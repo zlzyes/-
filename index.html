@@ -1,0 +1,489 @@
+﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30天双平台内容规划 · 完整拍摄指南</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f5;color:#1a1a1a;padding:20px}
+.container{max-width:1400px;margin:0 auto}
+.header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:white;padding:36px 40px;border-radius:12px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px}
+.header h1{font-size:28px;font-weight:700;letter-spacing:1px}
+.header .subtitle{font-size:15px;opacity:0.75;margin-top:6px}
+.header .meta{display:flex;gap:24px;flex-wrap:wrap}
+.header .meta-item{text-align:center}
+.header .meta-value{font-size:28px;font-weight:700}
+.header .meta-label{font-size:13px;opacity:0.6;margin-top:2px}
+.narrative{background:white;border-radius:10px;padding:20px 28px;margin-bottom:20px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,0.06);overflow-x:auto}
+.narrative-label{font-weight:700;font-size:14px;white-space:nowrap;color:#666;flex-shrink:0}
+.narrative-item{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.narrative-item.w1{background:#fff0f0;color:#c0392b}
+.narrative-item.w2{background:#fff8e1;color:#e67e22}
+.narrative-item.w3{background:#e8f5e9;color:#2e7d32}
+.narrative-item.w4{background:#e3f2fd;color:#1565c0}
+.legend{display:flex;gap:20px;margin-bottom:20px;flex-wrap:wrap;font-size:13px;align-items:center}
+.legend-item{display:flex;align-items:center;gap:6px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.legend-dot.xhs{background:#ff2442}
+.legend-dot.dy{background:#111}
+.click-hint{font-size:12px;color:#999;margin-left:auto}
+.week-section{background:white;border-radius:10px;padding:20px 24px 16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.week-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.week-title{font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px}
+.week-badge{font-size:12px;padding:3px 10px;border-radius:12px;font-weight:600}
+.week-badge.w1{background:#fff0f0;color:#c0392b}
+.week-badge.w2{background:#fff8e1;color:#e67e22}
+.week-badge.w3{background:#e8f5e9;color:#2e7d32}
+.week-badge.w4{background:#e3f2fd;color:#1565c0}
+.week-phase{font-size:13px;color:#888}
+.grid{display:grid;grid-template-columns:80px 1fr 1fr;gap:0}
+.grid-header{font-size:12px;font-weight:700;color:#999;text-transform:uppercase;padding:8px 0;border-bottom:2px solid #eee;letter-spacing:0.5px;text-align:center}
+.day-row{display:contents}
+.day-number{padding:12px 8px;font-size:18px;font-weight:700;color:#bbb;text-align:center;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.day-cell{padding:10px 12px;border-bottom:1px solid #f0f0f0;min-height:52px;display:flex;align-items:center}
+.day-cell.empty{background:#fafafa}
+.content-card{width:100%;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.55;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.content-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.12)}
+.card-xhs-photo{background:#fff5f7;border-left:4px solid #ff2442}
+.card-xhs-weekly{background:#fefefe;border-left:4px dashed #ff8fa3}
+.card-dy-talk{background:#f8f8f8;border-left:4px solid #111}
+.card-dy-compare{background:#f5f5f5;border-left:4px solid #333}
+.card-dy-mood{background:#fafafa;border-left:4px solid #555}
+.card-platform{font-size:11px;font-weight:700;letter-spacing:0.3px;margin-bottom:4px}
+.card-platform.xhs{color:#ff2442}
+.card-platform.dy{color:#444}
+.card-title{font-weight:600;margin-bottom:2px;font-size:13px}
+.card-click{font-size:11px;color:#aaa;margin-top:3px}
+.empty-state{color:#ccc;font-size:13px;text-align:center;width:100%}
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:flex-start;padding:30px 20px;overflow-y:auto}
+.modal-overlay.active{display:flex}
+.modal{background:white;border-radius:14px;width:100%;max-width:780px;box-shadow:0 20px 60px rgba(0,0,0,0.25);overflow:hidden;animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-header{padding:24px 28px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.modal-platform-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:8px}
+.modal-platform-badge.xhs{background:#fff0f3;color:#ff2442}
+.modal-platform-badge.dy{background:#f0f0f0;color:#333}
+.modal-title{font-size:19px;font-weight:700;margin-top:8px;line-height:1.4}
+.modal-close{background:none;border:none;font-size:24px;cursor:pointer;color:#999;padding:4px 8px;border-radius:6px;line-height:1}
+.modal-close:hover{background:#f0f0f0;color:#333}
+.modal-body{padding:0 28px 28px}
+.modal-section{margin-bottom:20px}
+.modal-section h3{font-size:14px;font-weight:700;margin-bottom:8px;color:#333;display:flex;align-items:center;gap:6px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.info-item{background:#f8f8f8;border-radius:8px;padding:10px 14px}
+.info-label{font-size:11px;color:#999;font-weight:600;text-transform:uppercase;margin-bottom:3px}
+.info-value{font-size:14px;font-weight:600}
+.shoot-list{list-style:none;padding:0}
+.shoot-list li{padding:8px 12px;border-radius:6px;margin-bottom:6px;font-size:13px;line-height:1.6;background:#fafafa;border-left:3px solid #e0e0e0}
+.script-block{background:#1e1e1e;color:#e0e0e0;border-radius:8px;padding:16px 20px;font-size:13px;line-height:1.8;white-space:pre-wrap;font-family:"SF Mono","Consolas","Monaco",monospace}
+.script-block.xhs-script{background:#fdf2f4;color:#4a1525;border:1px solid #f5d0d8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.tags-row{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;padding:4px 10px;border-radius:12px;font-weight:500;background:#f0f0f0;color:#555}
+.tag.xhs{background:#fff0f3;color:#ff2442}
+.tag.dy{background:#f0f0f0;color:#333}
+.footer{margin-top:24px;padding:20px 28px;background:white;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,0.06);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-section h3{font-size:14px;font-weight:700;margin-bottom:8px;color:#333}
+.footer-section li{font-size:13px;color:#666;line-height:1.7}
+.footer-section ul{list-style:none;padding:0}
+.footer-section li::before{content:"— ";color:#ccc}
+@media(max-width:900px){.header{padding:24px}.header h1{font-size:22px}.grid{grid-template-columns:50px 1fr 1fr}.day-number{font-size:14px}.content-card{padding:8px 10px;font-size:12px}.card-title{font-size:12px}.modal{max-width:95vw}.info-grid{grid-template-columns:1fr 1fr}}
+
+/* -- NEW: tabs, checkboxes, analytics, forms -- */
+.tab-bar{display:flex;gap:0;margin-bottom:20px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tab-btn{flex:1;padding:14px 20px;text-align:center;font-size:15px;font-weight:600;border:none;background:#fff;cursor:pointer;color:#888;transition:all .2s;border-bottom:3px solid transparent}
+.tab-btn:hover{color:#333;background:#fafafa}
+.tab-btn.active{color:#ff2442;border-bottom-color:#ff2442;background:#fff5f7}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.top-bar{display:flex;gap:20px;margin-bottom:20px;flex-wrap:wrap;font-size:13px;align-items:center}
+.progress-bar-wrap{margin-left:auto;display:flex;align-items:center;gap:10px}
+.progress-bar{width:200px;height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#4caf50,#8bc34a);border-radius:4px;transition:width .3s}
+.progress-text{font-weight:700;font-size:14px;color:#333;white-space:nowrap}
+.card-check{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid #ccc;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:2}
+.card-check:hover{border-color:#4caf50}
+.card-check.checked{background:#4caf50;border-color:#4caf50}
+.card-check.checked::after{content:"\2713";color:#fff;font-size:13px;font-weight:700}
+.content-card.done{opacity:.85}
+.content-card.done .card-title{text-decoration:line-through;text-decoration-color:#4caf50;text-decoration-thickness:2px}
+.card-data-dot{position:absolute;bottom:10px;right:10px;width:8px;height:8px;border-radius:50%;background:#2196f3;display:none;z-index:2}
+.card-data-dot.show{display:block}
+.data-form{background:#f8f9fa;border-radius:10px;padding:18px 20px;margin-top:16px}
+.data-form h3{font-size:14px;font-weight:700;margin-bottom:12px;color:#333}
+.form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.form-group{display:flex;flex-direction:column;gap:4px}
+.form-group label{font-size:11px;font-weight:600;color:#888;text-transform:uppercase}
+.form-group input{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none}
+.form-group input:focus{border-color:#2196f3}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.btn{padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn-primary{background:#2196f3;color:#fff}.btn-primary:hover{background:#1976d2}
+.btn-danger{background:#fff;color:#e53935;border:1px solid #e53935}.btn-danger:hover{background:#ffebee}
+.btn-small{padding:5px 12px;font-size:11px}
+.saved-indicator{display:inline-block;font-size:12px;color:#4caf50;font-weight:600;margin-left:10px;opacity:0;transition:opacity .3s}
+.saved-indicator.show{opacity:1}
+.analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
+.stat-card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.stat-label{font-size:12px;color:#999;font-weight:600;text-transform:uppercase;margin-bottom:6px}
+.stat-value{font-size:28px;font-weight:700;color:#1a1a1a}
+.stat-sub{font-size:12px;color:#888;margin-top:4px}
+.stat-card.xhs-card{border-left:4px solid #ff2442}
+.stat-card.dy-card{border-left:4px solid #111}
+.stat-card.total-card{border-left:4px solid #2196f3}
+.chart-section{background:#fff;border-radius:10px;padding:24px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.chart-section h3{font-size:16px;font-weight:700;margin-bottom:16px;color:#333}
+canvas{width:100%;max-width:100%}
+.engagement-list{display:flex;flex-direction:column;gap:10px}
+.eng-item{display:flex;align-items:center;gap:12px}
+.eng-label{width:80px;font-size:12px;font-weight:600;color:#666;text-align:right;flex-shrink:0}
+.eng-bar-wrap{flex:1;height:28px;background:#f0f0f0;border-radius:4px;overflow:hidden}
+.eng-bar{height:100%;border-radius:4px;transition:width .5s;display:flex;align-items:center;padding-left:10px;font-size:12px;font-weight:600;color:#fff;min-width:40px}
+.eng-bar.xhs-bar{background:linear-gradient(90deg,#ff2442,#ff6b81)}
+.eng-bar.dy-bar{background:linear-gradient(90deg,#333,#666)}
+.eng-value{width:100px;font-size:13px;font-weight:600;color:#333;flex-shrink:0}
+.data-table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{background:#f5f5f5;padding:10px 12px;text-align:left;font-weight:700;color:#666;font-size:12px;border-bottom:2px solid #e0e0e0;white-space:nowrap}
+.data-table td{padding:10px 12px;border-bottom:1px solid #f0f0f0}
+.data-table tr:hover td{background:#fafafa}
+.no-data{text-align:center;color:#ccc;padding:40px;font-size:15px}
+.reset-area{text-align:right;margin-bottom:10px}
+.btn-reset{background:none;border:1px solid #ddd;padding:6px 14px;border-radius:6px;font-size:12px;color:#aaa;cursor:pointer}
+.btn-reset:hover{color:#e53935;border-color:#e53935}
+@media(max-width:900px){.form-row{grid-template-columns:1fr 1fr}.analytics-grid{grid-template-columns:1fr 1fr}.progress-bar{width:120px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <div>
+    <h1>30 天双平台内容规划 · 完整拍摄指南</h1>
+    <div class="subtitle">叙事线：「被模特公司嫌壮的 183cm 男生，正在被行业重塑」<br>点击任意卡片查看详细拍摄方案与脚本</div>
+  </div>
+  <div class="meta">
+    <div class="meta-item"><div class="meta-value">30</div><div class="meta-label">总天数</div>
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('plan')">📅 计划视图</button>
+  <button class="tab-btn" onclick="switchTab('analytics')">📊 数据分析</button>
+</div>
+<div class="tab-content active" id="tab-plan">
+</div>
+    <div class="meta-item"><div class="meta-value">16</div><div class="meta-label">小红书笔记</div></div>
+    <div class="meta-item"><div class="meta-value">12</div><div class="meta-label">抖音视频</div></div>
+    <div class="meta-item"><div class="meta-value">4</div><div class="meta-label">叙事阶段</div></div>
+  </div>
+</div>
+
+<div class="narrative">
+  <span class="narrative-label">叙事阶段 →</span>
+  <span class="narrative-item w1">第 1 周 · 立锚点</span><span style="color:#ccc">→</span>
+  <span class="narrative-item w2">第 2 周 · 挖内幕</span><span style="color:#ccc">→</span>
+  <span class="narrative-item w3">第 3 周 · 晒过程</span><span style="color:#ccc">→</span>
+  <span class="narrative-item w4">第 4 周 · 出结果+收尾</span>
+</div>
+
+
+<div class="top-bar">
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot xhs"></div> 小红书</div>
+    <div class="legend-item"><div class="legend-dot dy"></div> 抖音</div>
+    <div class="legend-item"><span style="color:#4caf50;font-weight:700">✓</span> 点击圆圈标记完成</div>
+    <div class="legend-item"><span style="color:#2196f3;font-weight:700">●</span> 已录入数据</div>
+  </div>
+  <div class="progress-bar-wrap">
+    <span style="font-size:12px;color:#888">完成进度</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <span class="progress-text" id="progressText">0/28</span>
+  </div>
+</div>
+ 小红书</div>
+  <div class="legend-item"><div class="legend-dot dy"></div> 抖音</div>
+  <div class="click-hint">点击任意卡片查看拍摄方案</div>
+</div>
+<div class="week-section"><div class="week-header"><div class="week-title"><span class="week-badge w1">第 1 周</span> 立锚点——建立冲突，让观众站队</div><div class="week-phase">Day 1 — Day 7</div></div><div class="grid"><div class="grid-header"></div><div class="grid-header">📕 小红书</div><div class="grid-header">📱 抖音</div><div class="day-row"><div class="day-number">1<div style="font-size:11px;color:#aaa;">周一</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d1" onclick="openModal('d1')"><div class="card-check" id="check-d1" onclick="event.stopPropagation();toggleDone('d1')"></div><div class="card-data-dot" id="dot-d1"></div><div class="card-platform xhs">📕 小红书 · 图文</div><div class="card-title">183/68kg，签约模特公司第一天，被说太壮了</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">2<div style="font-size:11px;color:#aaa;">周二</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-talk" id="card-d2" onclick="openModal('d2')"><div class="card-check" id="check-d2" onclick="event.stopPropagation();toggleDone('d2')"></div><div class="card-data-dot" id="dot-d2"></div><div class="card-platform dy">📱 抖音 · 口播</div><div class="card-title">「183 68kg，模特公司说我太壮了」给你们看看什么是&quot;壮&quot;</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div><div class="day-row"><div class="day-number">3<div style="font-size:11px;color:#aaa;">周三</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d3" onclick="openModal('d3')"><div class="card-check" id="check-d3" onclick="event.stopPropagation();toggleDone('d3')"></div><div class="card-data-dot" id="dot-d3"></div><div class="card-platform xhs">📕 小红书 · 图文干货</div><div class="card-title">男模的身材标准，和你们想的不一样</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">4<div style="font-size:11px;color:#aaa;">周四</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-compare" id="card-d4" onclick="openModal('d4')"><div class="card-check" id="check-d4" onclick="event.stopPropagation();toggleDone('d4')"></div><div class="card-data-dot" id="dot-d4"></div><div class="card-platform dy">📱 抖音 · 口播</div><div class="card-title">经纪人跟我说「你这个体重走不了秀」，我查了数据，离谱</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div><div class="day-row"><div class="day-number">5<div style="font-size:11px;color:#aaa;">周五</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d5" onclick="openModal('d5')"><div class="card-check" id="check-d5" onclick="event.stopPropagation();toggleDone('d5')"></div><div class="card-data-dot" id="dot-d5"></div><div class="card-platform xhs">📕 小红书 · 图文互动</div><div class="card-title">你们觉得我壮吗？评论区说实话</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">6<div style="font-size:11px;color:#aaa;">周六</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d6" onclick="openModal('d6')"><div class="card-check" id="check-d6" onclick="event.stopPropagation();toggleDone('d6')"></div><div class="card-data-dot" id="dot-d6"></div><div class="card-platform xhs">📕 小红书 · 图文清单</div><div class="card-title">公司让我从现在开始调整，我要做什么</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">7<div style="font-size:11px;color:#aaa;">周日</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-talk" id="card-d7" onclick="openModal('d7')"><div class="card-check" id="check-d7" onclick="event.stopPropagation();toggleDone('d7')"></div><div class="card-data-dot" id="dot-d7"></div><div class="card-platform dy">📱 抖音 · 口播</div><div class="card-title">从今天开始记录：一个&quot;太壮&quot;的男生怎么变成模特标准</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div></div></div><div class="week-section"><div class="week-header"><div class="week-title"><span class="week-badge w2">第 2 周</span> 挖内幕——提供行业信息差</div><div class="week-phase">Day 8 — Day 14</div></div><div class="grid"><div class="grid-header"></div><div class="grid-header">📕 小红书</div><div class="grid-header">📱 抖音</div><div class="day-row"><div class="day-number">8<div style="font-size:11px;color:#aaa;">周一</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d8" onclick="openModal('d8')"><div class="card-check" id="check-d8" onclick="event.stopPropagation();toggleDone('d8')"></div><div class="card-data-dot" id="dot-d8"></div><div class="card-platform xhs">📕 小红书 · 图文干货</div><div class="card-title">品牌方选模特时，第一眼看的是这几个部位</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">9<div style="font-size:11px;color:#aaa;">周二</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-talk" id="card-d9" onclick="openModal('d9')"><div class="card-check" id="check-d9" onclick="event.stopPropagation();toggleDone('d9')"></div><div class="card-data-dot" id="dot-d9"></div><div class="card-platform dy">📱 抖音 · 口播</div><div class="card-title">模特的脸要的不是瘦，是这一条线</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div><div class="day-row"><div class="day-number">10<div style="font-size:11px;color:#aaa;">周三</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d10" onclick="openModal('d10')"><div class="card-check" id="check-d10" onclick="event.stopPropagation();toggleDone('d10')"></div><div class="card-data-dot" id="dot-d10"></div><div class="card-platform xhs">📕 小红书 · 图文干货</div><div class="card-title">男模面试前 72 小时，我做了这些事</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">11<div style="font-size:11px;color:#aaa;">周四</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-talk" id="card-d11" onclick="openModal('d11')"><div class="card-check" id="check-d11" onclick="event.stopPropagation();toggleDone('d11')"></div><div class="card-data-dot" id="dot-d11"></div><div class="card-platform dy">📱 抖音 · 口播</div><div class="card-title">模特试镜前 24 小时不吃什么东西</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div><div class="day-row"><div class="day-number">12<div style="font-size:11px;color:#aaa;">周五</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d12" onclick="openModal('d12')"><div class="card-check" id="check-d12" onclick="event.stopPropagation();toggleDone('d12')"></div><div class="card-data-dot" id="dot-d12"></div><div class="card-platform xhs">📕 小红书 · 图文对比</div><div class="card-title">模特的脸不是越瘦越好，但必须有轮廓</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">13<div style="font-size:11px;color:#aaa;">周六</div></div><div class="day-cell"><div class="content-card card-xhs-weekly" id="card-d13" onclick="openModal('d13')"><div class="card-check" id="check-d13" onclick="event.stopPropagation();toggleDone('d13')"></div><div class="card-data-dot" id="dot-d13"></div><div class="card-platform xhs">📕 小红书 · 周总结</div><div class="card-title">我的一周身体管理日记 · 第一周总结</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">14<div style="font-size:11px;color:#aaa;">周日</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-compare" id="card-d14" onclick="openModal('d14')"><div class="card-check" id="check-d14" onclick="event.stopPropagation();toggleDone('d14')"></div><div class="card-data-dot" id="dot-d14"></div><div class="card-platform dy">📱 抖音 · 数据对比</div><div class="card-title">一周数据：从被说壮到现在，变了多少</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div></div></div><div class="week-section"><div class="week-header"><div class="week-title"><span class="week-badge w3">第 3 周</span> 晒过程——具体调整与真实记录</div><div class="week-phase">Day 15 — Day 21</div></div><div class="grid"><div class="grid-header"></div><div class="grid-header">📕 小红书</div><div class="grid-header">📱 抖音</div><div class="day-row"><div class="day-number">15<div style="font-size:11px;color:#aaa;">周一</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d15" onclick="openModal('d15')"><div class="card-check" id="check-d15" onclick="event.stopPropagation();toggleDone('d15')"></div><div class="card-data-dot" id="dot-d15"></div><div class="card-platform xhs">📕 小红书 · 图文记录</div><div class="card-title">为了达到模特标准的体重，我一天吃什么</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">16<div style="font-size:11px;color:#aaa;">周二</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-mood" id="card-d16" onclick="openModal('d16')"><div class="card-check" id="check-d16" onclick="event.stopPropagation();toggleDone('d16')"></div><div class="card-data-dot" id="dot-d16"></div><div class="card-platform dy">📱 抖音 · 情绪向</div><div class="card-title">今天练到一半突然觉得，我为什么要这样对自己</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div><div class="day-row"><div class="day-number">17<div style="font-size:11px;color:#aaa;">周三</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d17" onclick="openModal('d17')"><div class="card-check" id="check-d17" onclick="event.stopPropagation();toggleDone('d17')"></div><div class="card-data-dot" id="dot-d17"></div><div class="card-platform xhs">📕 小红书 · 图文对比</div><div class="card-title">普通人健身 vs 模特健身，练法完全不同</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">18<div style="font-size:11px;color:#aaa;">周四</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-talk" id="card-d18" onclick="openModal('d18')"><div class="card-check" id="check-d18" onclick="event.stopPropagation();toggleDone('d18')"></div><div class="card-data-dot" id="dot-d18"></div><div class="card-platform dy">📱 抖音 · 口播+画面</div><div class="card-title">普通健身博主教你增肌，我要的是相反的东西</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div><div class="day-row"><div class="day-number">19<div style="font-size:11px;color:#aaa;">周五</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d19" onclick="openModal('d19')"><div class="card-check" id="check-d19" onclick="event.stopPropagation();toggleDone('d19')"></div><div class="card-data-dot" id="dot-d19"></div><div class="card-platform xhs">📕 小红书 · 对比图</div><div class="card-title">两周了，身体和脸有变化吗</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">20<div style="font-size:11px;color:#aaa;">周六</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d20" onclick="openModal('d20')"><div class="card-check" id="check-d20" onclick="event.stopPropagation();toggleDone('d20')"></div><div class="card-data-dot" id="dot-d20"></div><div class="card-platform xhs">📕 小红书 · 情绪日常</div><div class="card-title">即将毕业，在学校最后的日子还在调整身体</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">21<div style="font-size:11px;color:#aaa;">周日</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-compare" id="card-d21" onclick="openModal('d21')"><div class="card-check" id="check-d21" onclick="event.stopPropagation();toggleDone('d21')"></div><div class="card-data-dot" id="dot-d21"></div><div class="card-platform dy">📱 抖音 · 数据对比</div><div class="card-title">两周数据对比：脸、身体、体重，全记录</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div></div></div><div class="week-section"><div class="week-header"><div class="week-title"><span class="week-badge w4">第 4 周</span> 出结果 + 毕业收尾——阶段性总结与上海预告</div><div class="week-phase">Day 22 — Day 28</div></div><div class="grid"><div class="grid-header"></div><div class="grid-header">📕 小红书</div><div class="grid-header">📱 抖音</div><div class="day-row"><div class="day-number">22<div style="font-size:11px;color:#aaa;">周一</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d22" onclick="openModal('d22')"><div class="card-check" id="check-d22" onclick="event.stopPropagation();toggleDone('d22')"></div><div class="card-data-dot" id="dot-d22"></div><div class="card-platform xhs">📕 小红书 · 数据总结</div><div class="card-title">一个月身体调整，数据全记录</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">23<div style="font-size:11px;color:#aaa;">周二</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-mood" id="card-d23" onclick="openModal('d23')"><div class="card-check" id="check-d23" onclick="event.stopPropagation();toggleDone('d23')"></div><div class="card-data-dot" id="dot-d23"></div><div class="card-platform dy">📱 抖音 · 情绪收尾</div><div class="card-title">快毕业了，在宿舍量最后一次体围</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div><div class="day-row"><div class="day-number">24<div style="font-size:11px;color:#aaa;">周三</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d24" onclick="openModal('d24')"><div class="card-check" id="check-d24" onclick="event.stopPropagation();toggleDone('d24')"></div><div class="card-data-dot" id="dot-d24"></div><div class="card-platform xhs">📕 小红书 · 成果展示</div><div class="card-title">从被说壮到拿到第一个认可</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">25<div style="font-size:11px;color:#aaa;">周四</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-talk" id="card-d25" onclick="openModal('d25')"><div class="card-check" id="check-d25" onclick="event.stopPropagation();toggleDone('d25')"></div><div class="card-data-dot" id="dot-d25"></div><div class="card-platform dy">📱 抖音 · 完整对比</div><div class="card-title">一个月前被说壮，一个月后变成了这样</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div><div class="day-row"><div class="day-number">26<div style="font-size:11px;color:#aaa;">周五</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d26" onclick="openModal('d26')"><div class="card-check" id="check-d26" onclick="event.stopPropagation();toggleDone('d26')"></div><div class="card-data-dot" id="dot-d26"></div><div class="card-platform xhs">📕 小红书 · 毕业+预告</div><div class="card-title">毕业了，一个被说壮的男生要去上海了</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">27<div style="font-size:11px;color:#aaa;">周六</div></div><div class="day-cell"><div class="content-card card-xhs-photo" id="card-d27" onclick="openModal('d27')"><div class="card-check" id="check-d27" onclick="event.stopPropagation();toggleDone('d27')"></div><div class="card-data-dot" id="dot-d27"></div><div class="card-platform xhs">📕 小红书 · 系列收尾</div><div class="card-title">这个系列会继续。在上海，标准只会更严</div><div class="card-click">点击查看拍摄方案 →</div></div></div><div class="day-cell empty"><span class="empty-state">—</span></div></div><div class="day-row"><div class="day-number">28<div style="font-size:11px;color:#aaa;">周日</div></div><div class="day-cell empty"><span class="empty-state">—</span></div><div class="day-cell"><div class="content-card card-dy-talk" id="card-d28" onclick="openModal('d28')"><div class="card-check" id="check-d28" onclick="event.stopPropagation();toggleDone('d28')"></div><div class="card-data-dot" id="dot-d28"></div><div class="card-platform dy">📱 抖音 · 预告</div><div class="card-title">下一站上海。包装期会发生什么，我也不知道</div><div class="card-click">点击查看拍摄方案 →</div></div></div></div></div></div><div class="week-section"><div class="week-header"><div class="week-title">缓冲日</div><div class="week-phase">Day 29 — 30</div></div><div class="grid"><div class="grid-header"></div><div class="grid-header">📕 小红书</div><div class="grid-header">📱 抖音</div><div class="day-row"><div class="day-number">29-30</div><div class="day-cell empty"><span class="empty-state">缓冲日 · 补发/复盘</span></div><div class="day-cell empty"><span class="empty-state">缓冲日 · 补发/复盘</span></div></div></div></div><div class="footer"><div class="footer-section"><h3>📋 执行规则</h3><ul><li>每周集中拍摄一次（建议周日），批处理当周素材</li><li>每天各花 10 分钟回复评论，前 10 条必须逐条回复</li><li>同一主题按两个平台的格式各做一份，不直接搬运</li><li>断更不超过 3 天</li></ul></div><div class="footer-section"><h3>📊 每周追踪</h3><ul><li>新增粉丝数（小红书 / 抖音）</li><li>最高播放/阅读量 & 最高互动率</li><li>跑得最好的那条内容是什么</li></ul></div><div class="footer-section"><h3>🔜 下一阶段</h3><ul><li>30 天后衔接上海包装期</li><li>包装期内容素材翻倍</li><li>带数据来找我做第二轮规划</li></ul></div></div></div>
+</div><!-- end tab-plan -->
+
+<div class="tab-content" id="tab-analytics">
+  <div class="reset-area"><button class="btn-reset" onclick="resetAllData()">清除所有数据</button></div>
+  <div class="analytics-grid" id="statCards"></div>
+  <div class="chart-section">
+    <h3>📈 浏览量趋势（按发布日期）</h3>
+    <canvas id="viewsChart" height="300"></canvas>
+    <div class="no-data" id="chartNoData" style="display:none">暂无数据，请在计划视图中点击卡片并录入数据</div>
+  </div>
+  <div class="chart-section">
+    <h3>📊 各内容互动率对比</h3>
+    <div class="engagement-list" id="engList"></div>
+    <div class="no-data" id="engNoData" style="display:none">暂无数据</div>
+  </div>
+  <div class="chart-section">
+    <h3>📋 数据明细</h3>
+    <div class="data-table-wrap">
+      <table class="data-table" id="dataTable">
+        <thead><tr><th>日期</th><th>平台</th><th>内容</th><th>播放/阅读</th><th>点赞</th><th>评论</th><th>互动率</th></tr></thead>
+        <tbody id="dataTableBody"></tbody>
+      </table>
+    </div>
+    <div class="no-data" id="tableNoData">还没有录入任何数据。回到计划视图，点击卡片后填写数据。</div>
+  </div>
+</div><!-- end tab-analytics -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBox" onclick="event.stopPropagation()"><div class="modal-header"><div><div class="modal-platform-badge" id="modalBadge"></div><div class="modal-title" id="modalTitle"></div></div><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body" id="modalBody"></div></div></div><script>
+const DATA = {"d1": {"platform": "xhs", "badge": "📕 小红书 · 图文", "title": "183/68kg，签约模特公司第一天，被说太壮了", "format": "图文，首图 3:4 竖版", "time": "19:00-20:00", "label": "第 1 周·立锚点", "shoot": ["场景：宿舍或户外自然光，白墙/简洁背景。穿修身 T 恤或背心。", "首图（封面）：全身站立，正面面对镜头，表情自然不笑。自然光从侧面打过来，显出下颌线和身体轮廓。多拍几个角度选最好的。", "图 2：签约当天的自拍或场景照。", "图 3：聊天截图，关键句用红色线框标记。注意脱敏，头像和名字裁掉或打码。", "图 4-6：不同角度的全身照——侧面、背面、45 度角。", "图 7-9：细节特写——肩宽、手臂、下颌线。"], "script": "标题：183/68kg，签约模特公司第一天，被说太壮了\n\n正文：\n说实话签约那天心情很复杂。一方面挺开心的，一个普通大四男生能被看上。但后面的对话让我有点懵。\n\n经纪人看了我的身材数据，说「你有点壮了，得调」。\n\n183，68kg。我这辈子没听过别人说我壮，这是第一次。\n\n后来才知道，模特行业的标准跟普通人完全不一样。\n\n从现在开始记录：一个被行业说壮的人，怎么把自己变成模特标准。\n\n#新人模特 #模特入行 #身材管理 #男模 #毕业季", "tags": ["#新人模特", "#模特入行", "#身材管理", "#男模", "#毕业季"]}, "d2": {"platform": "dy", "badge": "📱 抖音 · 口播", "title": "「183 68kg，模特公司说我太壮了」给你们看看什么是壮", "format": "口播 + 全身展示，50-60 秒", "time": "18:00-19:00", "label": "第 1 周·立锚点", "shoot": ["拍摄设备：手机后置摄像头，固定在三脚架或靠墙。竖屏。", "场景：光线好的室内，背后整洁。穿修身 T 恤/背心 + 长裤。", "开头（0-5 秒）：直接对着镜头说标题，不要开场白。", "中间（5-35 秒）：退后两步全身入镜转一圈。不说话，BGM音量20%。", "回到镜头前（35-50 秒）：走近镜头说：你们觉得呢？评论区告诉我。", "结尾（50-60 秒）：黑底白字：从明天开始记录。关注我。"], "script": "（直视镜头，语气平静带一点自嘲）\n\n183，68 公斤。签约模特公司第一天，我听到的第一句评价——你有点壮，得调。\n\n（后退两步，全身入镜，慢慢转身展示）\n\n这就是他们说的壮。你们来评评理。\n\n（走近镜头）\n\n反正我是没想到，我活了二十二年，第一次被人说壮是在这种场合。但既然行业是这个标准，那我就按标准来。从明天开始全程记录调整过程。\n\n你们觉得我还需要减多少？评论区直接说。", "tags": ["#模特", "#新人模特", "#身材管理", "#男模"]}, "d3": {"platform": "xhs", "badge": "📕 小红书 · 图文干货", "title": "男模的身材标准，和你们想的不一样", "format": "图文干货排版，6-9 张", "time": "19:00-20:00", "label": "第 1 周·立锚点", "shoot": ["首图：文字排版图。纯色背景，大字标题。用 Canva 或醒图做。", "图 2-3：数据图表。列出行业标准——体重、肩宽、腰围、大腿围范围。标注你的数据对比。", "图 4：品牌样衣实拍或网图示意。", "图 5-6：量体围照片。软尺量肩宽、腰围、臂围。", "图 7-9：不同品牌对模特要求的差异对比表。"], "script": "标题：男模的身材标准，和你们想的不一样\n\n正文：\n签约之后去了解了一下，才知道为什么公司说我壮。\n\n🔹 标准男模（以 185 为例）\n体重：60-68kg / 肩宽：46-49cm\n腰围：72-78cm / 大腿围：48-52cm\n\n对比一下我的数据（图里有），确实超了。\n\n🔹 核心原因：样衣只有一套尺码\n品牌方打版只用一套样衣，不管模特高矮胖瘦都得穿进这一套衣服。\n\n接下来我会按这个标准调整。关注我看进度。\n\n#新人模特 #模特入行 #身材管理 #模特标准 #男模", "tags": ["#新人模特", "#模特入行", "#身材管理", "#模特标准", "#男模"]}, "d4": {"platform": "dy", "badge": "📱 抖音 · 口播", "title": "经纪人跟我说「你这个体重走不了秀」，我查了数据，离谱", "format": "口播，50-60 秒", "time": "18:00-19:00", "label": "第 1 周·立锚点", "shoot": ["场景：坐在书桌前，手机放面前支架。光线从正前方来。", "开头（0-6 秒）：直接念标题。离谱两字加重。", "中间（6-40 秒）：切电脑屏幕或手机备忘录，列出品牌样衣尺寸 vs 你的数据。", "结尾（40-55 秒）：所以不是我觉得自己壮不壮的问题，是衣服就按这个做的。为了穿上这些衣服，我得调。"], "script": "（直接开始，别打招呼）\n\n经纪人跟我说了一句话——「你这个体重，走秀可能不太行。」\n\n我当场就蒙了。183，68 公斤，你说我走不了秀？\n\n然后我自己去查了。ZARA 西装样衣腰围 76。优衣库裤子样衣大腿围 52。国内设计师品牌更夸张。\n\n我的数据——体重 68、肩宽 50+、大腿围 55。每一项都超。\n\n不是我觉得自己壮，是这些衣服就做成这样。你能穿进去就能接单。穿不进去，再好看也没用。\n\n从现在开始按这个标准来调整。关注我。", "tags": ["#模特", "#模特标准", "#新人模特", "#身材管理"]}, "d5": {"platform": "xhs", "badge": "📕 小红书 · 图文互动", "title": "你们觉得我壮吗？评论区说实话", "format": "图文，首图 3:4", "time": "19:00-21:00", "label": "第 1 周·立锚点", "shoot": ["核心思路：纯互动帖，引爆评论区。", "首图：正面全身照，休闲穿搭，背景干净。自然光。不加滤镜不修身材。", "图 2-3：侧面和背面全身照。", "图 4-5：上半身特写——肩宽、手臂自然状态。", "图 6：以前健身时期照片对比。配文字「以前更壮」。", "文案技巧：正文不超过3句话。留白让评论区发挥。"], "script": "标题：你们觉得我壮吗？评论区说实话\n\n正文：\n183 / 68kg。公司说太壮。\n你们觉得呢？实话，我能接受。\n\n#新人模特 #男模 #身材管理", "tags": ["#新人模特", "#男模", "#身材管理"]}, "d6": {"platform": "xhs", "badge": "📕 小红书 · 图文清单", "title": "公司让我从现在开始调整，我要做什么", "format": "图文清单排版，6-9 张", "time": "19:00-20:00", "label": "第 1 周·立锚点", "shoot": ["首图：排版图。白色/浅灰背景，大字「调整计划」。", "图 2：饮食篇。列出目前饮食结构+要调整的地方。配吃饭照片。", "图 3：训练篇。以前 vs 现在的训练方向。配健身房/操场照片。", "图 4：脸部管理篇。下颌线练习、面部消肿、作息调整。配侧脸照。", "图 5：作息篇。每日时间表。", "图 6-7：全身照，作为起点记录的视觉锚点。", "图 8-9：毕业倒计时+上海计划简述。留悬念。"], "script": "标题：公司让我从现在开始调整，我要做什么\n\n正文：\n被说壮之后，跟经纪人聊了具体的调整方向。整理了一份计划——\n\n🥗 饮食调整\n▸ 提高蛋白质比例，控制总热量\n▸ 减少精碳（米饭面条减量换粗粮）\n▸ 晚餐提前到 18:00 前\n▸ 戒奶茶/零食/夜宵（最难）\n\n🏃 训练调整\n▸ 停掉大重量增肌训练\n▸ 转向自重训练+有氧\n▸ 重点：长线条而不是块状肌肉\n▸ 每周5练，每次45-60分钟\n\n😶 脸部管理\n▸ 每天早晚面部按摩消水肿\n▸ 侧睡改仰睡（防大小脸）\n▸ 少盐少碳水\n\n这个系列持续更新。每周末发数据对比。\n\n#新人模特 #身材管理 #模特入行 #身体改造 #毕业季", "tags": ["#新人模特", "#身材管理", "#身体改造", "#模特入行", "#毕业季"]}, "d7": {"platform": "dy", "badge": "📱 抖音 · 口播", "title": "从今天开始记录：一个太壮的男生怎么变成模特标准", "format": "口播 + 上秤画面，50-60 秒", "time": "18:00-19:00", "label": "第 1 周·立锚点", "shoot": ["开头（0-5 秒）：站上体重秤，镜头对数字。数字跳出来，切到脸。", "中间（5-35 秒）：对着镜头说：68公斤，183。这就是起点。公司说我壮要调。", "画面切换（35-45 秒）：快剪蒙太奇——量肩宽、准备食物、在操场。配BGM。", "结尾（45-55 秒）：每周日发一次数据对比。关注我，一起看一个月后的结果。"], "script": "（镜头对着体重秤，脚踩上去）\n\n68。公斤。183 的身高。\n\n（镜头抬起，对着脸）\n\n这就是我的起点。公司说我壮。不是开玩笑。\n\n从今天开始记录。饮食、训练、脸部状态，全部发出来。周日做完整数据对比。\n\n这件事的意义不只是变瘦。是一个普通人怎么去适应一个不普通的行业标准。\n\n关注我，一起看三十天后我变成什么样。", "tags": ["#模特", "#新人模特", "#身材管理", "#身体改造"]}, "d8": {"platform": "xhs", "badge": "📕 小红书 · 图文干货", "title": "品牌方选模特时，第一眼看的是这几个部位", "format": "图文干货排版+个人照片", "time": "19:00-20:00", "label": "第 2 周·挖内幕", "shoot": ["首图：文字排版。深色背景+大字「品牌方看模特第一眼看哪里」。", "图 2：面部轮廓。侧脸特写，标注下颌线位置。", "图 3：肩颈线条。穿无袖/领口较大的衣服展示肩颈关系。", "图 4：腰身比。正面全身照，画腰线。", "图 5：小腿线条。坐下拍小腿侧面或短裤露出小腿。", "图 6-7：对应部位特写照，标注你的数据。", "图 8-9：总结表——品牌方合格标准 vs 你的数据。"], "script": "标题：品牌方选模特时，第一眼看的是这几个部位\n\n正文：\n跟经纪人聊了才知道，品牌方面试模特有一套非常具体的检查顺序——\n\n1️⃣ 面部轮廓（下颌线）\n这是第一眼。侧脸下颌线是否清晰。浮肿、婴儿肥、双下巴——直接淘汰。\n\n2️⃣ 肩颈线条\n尤其西装和衬衫品牌。肩太宽撑坏版型。我的问题——肩太宽。\n\n3️⃣ 腰身比\n样衣的腰围是固定的。你的腰围比样衣大？直接穿不上。\n\n4️⃣ 小腿线条\n很多人不知道这条。走秀时裤腿露出小腿，品牌方会专门看。\n\n知道标准在哪儿，至少知道自己该往哪个方向走。\n\n#新人模特 #模特面试 #模特标准 #身材管理 #男模", "tags": ["#新人模特", "#模特面试", "#模特标准", "#身材管理", "#男模"]}, "d9": {"platform": "dy", "badge": "📱 抖音 · 口播", "title": "模特的脸要的不是瘦，是这一条线", "format": "口播+侧脸展示，40-50 秒", "time": "18:00-19:00", "label": "第 2 周·挖内幕", "shoot": ["场景：自然光侧光。对着窗户拍，光从侧面打在脸上。", "开头（0-5 秒）：侧面对镜头，手指指着下颌线。", "中间（5-30 秒）：解释品牌方面试第一眼看下颌线的原因。", "展示（30-40 秒）：你做了什么——少盐、睡前不喝水、面部按摩。", "结尾（40-50 秒）：这条线就是我的及格线。关注我周五发两周脸部对比。"], "script": "（侧面面对镜头，手指指着下颌线）\n\n模特的脸要的不是瘦——是这一条线。\n\n（转正对镜头）\n\n我之前也不懂。以为拍照就是看整体。后来经纪人说，品牌方面试第一眼看的就是这里。\n\n下颌线。不是好不好看的问题——是衣服领口的设计需要一条干净的线来托住。\n\n这周我做了几件事：少盐、睡前两小时不喝水、每天早晚面部按摩五分钟。\n\n就这么简单。但每天坚持，一周就能看出差别。\n\n周五发两周脸部对比。关注我，看效果。", "tags": ["#模特", "#下颌线", "#脸部管理", "#新人模特"]}, "d10": {"platform": "xhs", "badge": "📕 小红书 · 图文干货", "title": "男模面试前 72 小时，我做了这些事", "format": "图文干货，6-9 张", "time": "19:00-20:00", "label": "第 2 周·挖内幕", "shoot": ["首图：排版图——大字「面试前72小时」+小字「新人模特的真实准备过程」。", "图 2：72h前——饮食调整。拍准备的餐食。", "图 3：48h前——水分管理。拍喝水杯子，标注饮水量。", "图 4：24h前——断盐断碳。拍餐盘只有蛋白质和蔬菜。", "图 5：12h前——皮肤状态。拍护肤品平铺照片。", "图 6：面试当天早晨——空腹+黑咖啡消水肿。", "图 7-9：发型方案、穿搭准备、心态调整。"], "script": "标题：男模面试前 72 小时，我做了这些事\n\n正文：\n不管你平时多注意，面试前 72 小时的准备决定了你能不能过。\n\n⏰ 72h 前\n▸ 最后一顿正常含碳水的饭\n▸ 开始每天喝 3L 水（大量排尿排钠）\n\n⏰ 48h 前\n▸ 完全断盐——不吃任何调味品、加工食品\n▸ 碳水降到全天 50g 以下\n\n⏰ 24h 前\n▸ 断碳水，只吃蛋白质+蔬菜\n▸ 睡前 3 小时停止喝水\n\n⏰ 面试当天\n▸ 空腹\n▸ 一杯黑咖啡（消水肿神器）\n▸ 提前 30 分钟到\n\n这些方法不是秘诀，是行业内每个人都会做的事。区别是有的人坚持了，有的人没有。\n\n#模特面试 #新人模特 #模特入行 #面试准备 #男模", "tags": ["#模特面试", "#新人模特", "#模特入行", "#面试准备", "#男模"]}, "d11": {"platform": "dy", "badge": "📱 抖音 · 口播", "title": "模特试镜前 24 小时不吃什么东西", "format": "口播，40-50 秒", "time": "18:00-19:00", "label": "第 2 周·挖内幕", "shoot": ["场景：厨房或宿舍桌面，摆食物做道具（面包、盐罐、一瓶水）。", "开头（0-5 秒）：拿一包盐对着镜头。", "中间（5-35 秒）：逐条列举——盐、碳水、高糖水果、乳制品。每说一样拿起展示然后扔一边。", "结尾（35-45 秒）：这些东西一天不吃不会怎样，但试镜时脸上多一毫米浮肿可能就没了。"], "script": "（拿起一包盐，对着镜头）\n\n这个东西——模特试镜前 24 小时，一口都不碰。\n\n（放下盐，拿起面包）\n\n碳水——也断。一克碳水锁三克水。\n\n（拿起苹果）\n\n高糖水果——果糖让肚子胀气。穿紧身样衣肚子鼓一点直接废了。\n\n（拿起牛奶）\n\n乳制品——很多人不耐受自己不知道，喝了脸上起小疙瘩。面试前三天绝对不碰。\n\n（对着镜头）\n\n这些东西一天不吃不会怎样。但试镜时脸上多一毫米浮肿可能就直接没了。我现在就在执行。看看我的脸跟上条比有变化吗？评论区说。", "tags": ["#模特面试", "#模特", "#试镜", "#新人模特"]}, "d12": {"platform": "xhs", "badge": "📕 小红书 · 图文对比", "title": "模特的脸不是越瘦越好，但必须有轮廓", "format": "图文，对比排版", "time": "19:00-20:00", "label": "第 2 周·挖内幕", "shoot": ["首图：左右对比——Day 1 vs Day 12 侧脸。大标题「脸部轮廓变化」。", "图 2-3：下颌线局部放大对比。", "图 4：正面脸部对比。", "图 5：具体方法——少盐、睡前不喝水、面部按摩。", "图 6-7：不同光线下的脸部状态。", "图 8-9：日常状态下的侧脸抓拍。"], "script": "标题：模特的脸不是越瘦越好，但必须有轮廓\n\n正文：\n这两周最大的变化不是体重，是脸。\n\n左边是签约那天的侧脸，右边是今天。同样的角度同样的光线，差了不到两周。\n\n我做了这几件事：\n▸ 每天盐摄入控制在 5g 以下\n▸ 睡前 3 小时不喝水不进食\n▸ 每天两次面部按摩（方向：下巴→耳后→锁骨）\n▸ 尽量仰睡，不侧睡\n▸ 早起一杯黑咖啡\n\n都不难。难的是每天做。再坚持两周看还能变多少。\n\n#新人模特 #脸部管理 #下颌线 #模特入行 #身材管理", "tags": ["#新人模特", "#脸部管理", "#下颌线", "#模特入行", "#身材管理"]}, "d13": {"platform": "xhs", "badge": "📕 小红书 · 周总结", "title": "我的一周身体管理日记 · 第一周总结", "format": "图文，数据排版", "time": "19:00-20:00", "label": "第 2 周·挖内幕", "shoot": ["首图：数据卡片排版。大字「Week 1 总结」+关键数据。", "图 2：体重变化表——Day1到Day7每日体重折线图。", "图 3：饮食一周回顾。", "图 4：训练一周回顾。", "图 5：脸部变化——Day1和Day7侧脸并排对比。", "图 6-7：本周最大困难 & 下周计划。", "图 8-9：全身照 Day1 vs Day7 对比。"], "script": "标题：我的一周身体管理日记 · Week 1 总结\n\n正文：\n第一周结束。先上数据——\n\n📊 本周变化\n▸ 体重：68kg → 67.2kg（-0.8kg）\n▸ 脸部：下颌线开始变清晰\n\n🥗 饮食执行\n▸ 戒了奶茶和夜宵 ☑️\n▸ 晚餐控制到 18:00 前 ☑️\n▸ 最大诱惑：室友半夜点炸鸡……忍住了\n\n🏃 训练\n▸ 本周练了 5 天\n▸ 全部转自重训练 + 有氧\n\n😐 最大困难\n不是饿，是晚上饿的时候会想「我到底在干嘛」。但每次想到签约那天，就继续了。\n\n下周目标：体重到 66.5，脸部轮廓更清晰。\n\n#身体改造 #身材管理 #新人模特 #一周总结 #自我管理", "tags": ["#身体改造", "#身材管理", "#新人模特", "#一周总结", "#自我管理"]}, "d14": {"platform": "dy", "badge": "📱 抖音 · 数据对比", "title": "一周数据：从被说壮到现在，变了多少", "format": "口播+数据画面，50-60 秒", "time": "18:00-19:00", "label": "第 2 周·挖内幕", "shoot": ["开头（0-5 秒）：站在体重秤上数字跳出来。", "中间（5-35 秒）：切手机屏幕展示数据——Day1 vs Day7。切侧脸对比。", "然后（35-45 秒）：回脸。变化不大但坚持下来了。", "结尾（45-55 秒）：下周目标体重到66.5。关注我下周日见。"], "script": "（站上体重秤）\n\n一周了。上秤。\n\n（切数据画面）\n\nDay 1：68 公斤。Day 7：67.2。减了 0.8 公斤。\n\n（切侧脸对比）\n\n脸——左边第一天右边今天。你们看有差吗？我自己感觉下颌线稍微出来了一点点。\n\n（回到脸）\n\n说实话变化不大。但一周本来就不该变化大。真正重要的是——我坚持下来了。没断过训练、没偷吃、没找借口。\n\n下周目标：体重到 66.5。关注我，下周日见。", "tags": ["#模特", "#身材管理", "#一周总结", "#身体改造"]}, "d15": {"platform": "xhs", "badge": "📕 小红书 · 图文记录", "title": "为了达到模特标准的体重，我一天吃什么", "format": "图文记录，食物照片为主", "time": "19:00-20:00", "label": "第 3 周·晒过程", "shoot": ["首图：一天所有食物的全家福俯拍。标题大字放在图上。", "图 2：早餐（8:00）——特写+标注。", "图 3：午餐（12:30）——同上。", "图 4：加餐（15:30）。", "图 5：晚餐（17:30）——蛋白质+蔬菜。", "图 6：全天热量汇总表。MyFitnessPal 截图。", "图 7-9：全身照，视觉锚点。强调不是节食是吃对。"], "script": "标题：模特标准体重的一天饮食｜不是节食，是吃对\n\n正文：\n很多人问我模特是不是不吃饭。不是的——是吃得很精确。\n\n🥣 8:00 早餐：两个蛋白 + 一根玉米 + 一杯黑咖啡 ≈ 280kcal\n🥩 12:30 午餐：150g 鸡胸肉 + 西兰花 + 半拳杂粮饭 ≈ 420kcal\n🥒 15:30 加餐：一根黄瓜 + 一个水煮蛋 ≈ 90kcal\n🥬 17:30 晚餐：120g 煎三文鱼 + 生菜沙拉 ≈ 330kcal\n\n全天约 1120kcal\n蛋白质 42% / 碳水 32% / 脂肪 26%\n\n不饿，但确实不满足。满足感不在吃饭上。\n\n#模特饮食 #身材管理 #新人模特 #一天吃什么 #减脂餐", "tags": ["#模特饮食", "#身材管理", "#新人模特", "#一天吃什么", "#减脂餐"]}, "d16": {"platform": "dy", "badge": "📱 抖音 · 情绪向", "title": "今天练到一半突然觉得，我为什么要这样对自己", "format": "情绪向 vlog，50-60 秒", "time": "18:00-19:00", "label": "第 3 周·晒过程", "shoot": ["关键：整个系列最重要的情绪内容。不做作要真实。", "场景：操场跑道或健身房。傍晚光线。", "开头（0-8 秒）：坐在跑道边或靠墙喘气。不看镜头。停顿3秒。慢慢转头看镜头。", "中间（8-40 秒）：边走边说的vlog风格。讲真实怀疑。", "转折（40-50 秒）：停下来。想到签约那天，经纪人说的是你可以更好。", "结尾（50-55 秒）：不知道怎么结尾。但明天继续。黑屏白字：Day 16"], "script": "（坐在跑道边上，低头喘气。停3秒。慢慢抬头看镜头）\n\n练到一半突然停下来了。在想一件事——我到底在干嘛。\n\n（站起来，手持镜头边走边说）\n\n同学们都在聚餐、打游戏、享受最后的大学时光。我在跑道上算还能吃多少卡路里。十五天没碰过奶茶。室友喊我吃夜宵我说不了。\n\n（停一下，看着远处）\n\n然后想到签约那天——经纪人说的不是你太壮。他说的是，你可以更好。\n\n（看回镜头）\n\n我决定试试。\n\n不知道怎么结尾。但明天继续。", "tags": ["#模特", "#身体改造", "#新人模特", "#真实记录"]}, "d17": {"platform": "xhs", "badge": "📕 小红书 · 图文对比", "title": "普通人健身 vs 模特健身，练法完全不同", "format": "图文对比，训练动作图解", "time": "19:00-20:00", "label": "第 3 周·晒过程", "shoot": ["首图：左右分割——增肌训练（以前）+线条训练（现在）。对比图。", "图 2-3：杠铃卧推 vs 俯卧撑变式。配动作照片。", "图 4-5：腿举大重量 vs 自重深蹲+跑坡。", "图 6：训练频率和时长变化。", "图 7-9：训练抓拍——侧影或背影，自然状态。"], "script": "标题：普通人健身 vs 模特健身｜练法完全不同\n\n正文：\n很多人以为模特不健身。错了——健身，但方向完全相反。\n\n我以前的目标：变大变壮\n我现在的目标：变长变紧\n\n💪 胸部：杠铃卧推80kg → 俯卧撑变式+弹力带夹胸\n🦵 腿部：腿举200kg → 自重深蹲+跑坡\n⏱️ 节奏：一周4练90分钟 → 一周5-6练45分钟+30分有氧\n\n最难的不是训练本身——是心理上接受自己正在变小。但这就是行业要求。\n\n#模特训练 #新人模特 #健身对比 #身材管理 #身体改造", "tags": ["#模特训练", "#新人模特", "#健身对比", "#身材管理", "#身体改造"]}, "d18": {"platform": "dy", "badge": "📱 抖音 · 口播+画面", "title": "普通健身博主教你增肌，我要的是相反的东西", "format": "口播+训练画面，50-60 秒", "time": "18:00-19:00", "label": "第 3 周·晒过程", "shoot": ["开头（0-5 秒）：在操场或健身房对着镜头：所有健身博主都在教你变大。而我现在要的是——变小。", "中间（5-30 秒）：展示训练画面——自重深蹲、俯卧撑变式、核心训练、跑坡。BGM节奏感强。", "然后（30-45 秒）：切回脸。两个多星期没碰杠铃。不是退步是换方向。", "结尾（45-55 秒）：你健身是为了什么？评论区告诉我。"], "script": "（对着镜头，带点自嘲的笑）\n\n打开抖音，所有健身博主都在教你变大。而我现在要的是——变小。\n\n（切训练画面——自重深蹲）\n\n不杠铃了。深蹲就靠自重，一组30个。目标不是把腿练粗，是把线条拉长。\n\n（切俯卧撑变式）\n\n不推大重量了。含胸收肩，让胸肌不往外翻。\n\n（切跑坡）\n\n跑坡半小时，心率控制在有氧区间。不为别的——就为消耗。\n\n（回到镜头前）\n\n两个多星期没碰杠铃。刚开始很难受。但现在理解了——我不是退步，我在换方向。\n\n你健身是为了什么？评论区说。", "tags": ["#模特训练", "#健身", "#身材管理", "#新人模特"]}, "d19": {"platform": "xhs", "badge": "📕 小红书 · 对比图", "title": "两周了，身体和脸有变化吗", "format": "图文对比", "time": "19:00-20:00", "label": "第 3 周·晒过程", "shoot": ["核心：第二次数据对比。数据真实，变化小也要诚实说。", "首图：Day 1 vs Day 14 全身对比。同样穿搭同样位置同样光线。大字：两周变化。", "图 2-3：侧脸对比放大。", "图 4：上身对比——肩膀、手臂。标注围度数据。", "图 5：体重曲线图——14天走势。", "图 6-7：饮食和训练两周执行率。", "图 8-9：评论区精选——粉丝反馈增加互动感。"], "script": "标题：两周身体调整｜脸和身体有变化吗？真实对比\n\n正文：\nDay 1 → Day 14，上对比。\n\n📊 数据\n▸ 体重：68kg → 66.8kg（-1.2kg）\n▸ 脸：下颌线明显变化（看图2）\n▸ 上半身：臂围 -1cm\n\n😐 实话\n两周的变化不算大。正面看区别很小。但侧脸和下颌线是我自己能感觉到的进步。\n\n🥗 执行情况\n▸ 饮食：14 天里严格 12 天，松懈 2 天\n▸ 训练：14 天练了 11 天\n\n🔜 接下来两周是关键。毕业前最后冲刺。\n\n#身体改造 #两周对比 #新人模特 #身材管理 #真实记录", "tags": ["#身体改造", "#两周对比", "#新人模特", "#身材管理", "#真实记录"]}, "d20": {"platform": "xhs", "badge": "📕 小红书 · 情绪日常", "title": "即将毕业，在学校最后的日子还在调整身体", "format": "图文碎片，情绪向", "time": "19:00-20:00", "label": "第 3 周·晒过程", "shoot": ["首图：有毕业感的照片——教室空座位、操场夕阳、或宿舍收拾行李。", "图 2-4：校园碎片——图书馆、食堂、宿舍走廊。", "图 5-6：训练或饮食场景放在校园环境里。", "图 7-9：最后的日子——毕业照花絮、收拾行李。"], "script": "标题：毕业倒计时｜室友在聚餐，我在跑步机上\n\n正文：\n快毕业了。\n\n室友们在约最后一顿火锅、最后一场通宵。我在算今天摄入了多少碳水、还剩多少有氧没做完。\n\n不是抱怨。只是偶尔会想，如果我当初没有被签约，现在应该在干嘛——大概和所有人一样在享受最后一点不用负责任的日子。\n\n但我选择了另一条路。\n\n在宿舍做便当、在操场独自跑步、在所有人举杯的时候举起了矿泉水。\n\n不是更好的路——是我选的路。\n\n毕业快乐。上海见。\n\n#毕业季 #新人模特 #身体改造 #大四 #校园日常", "tags": ["#毕业季", "#新人模特", "#身体改造", "#大四", "#校园日常"]}, "d21": {"platform": "dy", "badge": "📱 抖音 · 数据对比", "title": "两周数据对比：脸、身体、体重，全记录", "format": "口播+数据画面+对比，55-65 秒", "time": "18:00-19:00", "label": "第 3 周·晒过程", "shoot": ["开头（0-5 秒）：Day1和Day14并排画面快闪。", "中间（5-40 秒）：数据逐一展示——体重、侧脸对比、全身对比。", "然后（40-50 秒）：变化不大但身体在变。衣服松了下颌线出来了。", "结尾（50-60 秒）：还有两周。毕业前交一份完整答卷。关注我看最后结果。"], "script": "（快速闪过 Day 1 和 Day 14 对比画面）\n\n两周了。直接看数据。\n\n体重——68 到 66.8，减了 2.4 斤。\n侧脸——左边第一天，右边今天。下颌线自己看。\n全身——正面变化不大，但侧面腰腹的位置收了。\n\n（回到脸）\n\n你要说变化有多大——说实话不仔细看都看不出来。\n\n但我自己知道。衣服松了。下颌线出来了。早上照镜子能认出自己了。\n\n还有两周。毕业前想交一份完整的答卷。\n\n关注我，看最后的结果。", "tags": ["#模特", "#身材管理", "#两周对比", "#身体改造"]}, "d22": {"platform": "xhs", "badge": "📕 小红书 · 数据总结", "title": "一个月身体调整，数据全记录", "format": "图文，完整数据报告", "time": "19:00-20:00", "label": "第 4 周·出结果", "shoot": ["首图：Day 1 vs Day 28 全身对比并排。大字标题「一个月」。最高光的封面。", "图 2：体重变化完整曲线——28个数据点折线图。", "图 3：围度变化表——Day1/Day14/Day28三列对比。", "图 4：脸部28天变化——五张侧脸并排像逐帧动画。", "图 5：饮食执行情况。", "图 6：训练执行——天数、总时长、有氧公里数。", "图 7-9：最大收获（数据以外的）——心态变化、行业认知。"], "script": "标题：一个月身体调整｜完整数据全记录（Day 1 → Day 28）\n\n正文：\n一个月。数据说话——\n\n📊 体重\n68kg → 65.5kg（-2.5kg）\n\n📊 围度变化\n▸ 臂围：34cm → 32cm（-2cm）\n▸ 腰围：78cm → 74cm（-4cm）\n▸ 大腿围：55cm → 52cm（-3cm）\n\n😶 脸部\n变化最大的地方。下颌线从模糊到清晰。（看图4）\n\n🥗 执行情况\n▸ 训练完成率：90%（28天练了25天）\n▸ 饮食执行率：85%\n▸ 戒奶茶：成功\n\n💭 最大收获不是数据——是知道了你用一个标准来要求自己，身体真的会回应。\n\n#一个月变化 #身体改造 #身材管理 #新人模特 #数据记录", "tags": ["#一个月变化", "#身体改造", "#身材管理", "#新人模特", "#数据记录"]}, "d23": {"platform": "dy", "badge": "📱 抖音 · 情绪收尾", "title": "快毕业了，在宿舍量最后一次体围", "format": "vlog 风格，50-60 秒", "time": "18:00-19:00", "label": "第 4 周·出结果", "shoot": ["场景：宿舍。行李已收拾一部分，有即将离开的感觉。", "开头（0-8 秒）：坐在床边拿着软尺。毕业前最后一次在宿舍量体围。", "中间（8-35 秒）：慢慢量——肩宽、腰围、臂围、大腿围。边量边回忆。", "然后（35-45 秒）：环顾宿舍。该走了。", "结尾（45-55 秒）：明天去上海。新阶段。故事还没完。"], "script": "（坐在宿舍床边，拿软尺）\n\n毕业前，最后一次在宿舍量体围。\n\n（量肩宽）肩宽基本没变。肩宽是骨架改不了。\n（量腰围）腰围74。刚搬进这间宿舍的时候从来没量过腰围。签约之后才知道这个数字比体重重要。\n（量大腿围）大腿围52。刚好卡进及格线。\n\n（放下软尺，环顾宿舍）\n\n这间宿舍见证了我最胖的时候——叫外卖、打游戏、不运动。也见证了我最瘦的时候。\n\n该走了。\n\n明天去上海。新的阶段。关注我，包装期见。", "tags": ["#毕业季", "#模特", "#身体改造", "#宿舍", "#新人模特"]}, "d24": {"platform": "xhs", "badge": "📕 小红书 · 成果展示", "title": "从被说壮到拿到第一个认可", "format": "图文", "time": "19:00-20:00", "label": "第 4 周·出结果", "shoot": ["首图：近照——最好状态。自信干净的照片，自然光下颌线清晰。", "图 2-4：这一个月公司/朋友的反馈——聊天截图脱敏。有正向反馈放进来，没有就写对自我的认可。", "图 5-7：一个月来最满意的3张照片。", "图 8-9：下一阶段的计划和期待。"], "script": "标题：一个月前被说壮，今天拿到了第一个认可\n\n正文：\n一个月前签约，经纪人说你壮了。\n一个月后，没再听到这句话。\n\n（有公司反馈：前两天经纪人看了新照片说差不多了。三个字但这一个月值了。）\n\n如果没有——就写：\n不是公司说的。是我自己照镜子的时候——终于觉得，我可以了。\n\n一个月，从 68 到 65.5。不只是数字。是每一天都在选择那个让自己更好的选项。\n\n谢谢这个月所有关注我的你们。\n\n接下来——去上海。包装期。新的挑战。\n\n#新人模特 #一个月变化 #身体改造 #毕业季 #模特入行", "tags": ["#新人模特", "#一个月变化", "#身体改造", "#毕业季", "#模特入行"]}, "d25": {"platform": "dy", "badge": "📱 抖音 · 完整对比", "title": "一个月前被说壮，一个月后变成了这样", "format": "对比视频，50-60 秒", "time": "18:00-19:00", "label": "第 4 周·出结果", "shoot": ["核心：整个系列最高潮。视觉冲击力做到最足。", "开头（0-10 秒）：Day1画面→快速转场到现在。强节奏BGM。", "中间（10-40 秒）：逐段对比——全身、侧脸、训练。口播报数据。", "高潮（40-50 秒）：快速蒙太奇所有关键镜头。BGM推到最大。停在现在的你正面看镜头。", "结尾（50-60 秒）：这是一个月。不是终点是起点。上海见。黑屏白字：包装期继续。"], "script": "（Day 1 视频片段——签约那天）\n\n一个月前。68 公斤。被公司说壮。\n\n（快速转场到现在）\n\n一个月后。65.5 公斤。\n\n（逐段对比播放，叠加口播）\n\n体重减了五斤。侧脸下颌线从模糊到清晰。全身腰收了四厘米大腿收了三个厘米。训练从跑十分钟就喘到现在五公里不费劲。\n\n（快速闪回蒙太奇——所有关键画面，BGM高潮）\n\n（停住，正面看镜头）\n\n这是一个月。不是终点——是起点。\n\n上海见。", "tags": ["#模特", "#一个月变化", "#身体改造", "#毕业季"]}, "d26": {"platform": "xhs", "badge": "📕 小红书 · 毕业+预告", "title": "毕业了，一个被说壮的男生要去上海了", "format": "图文", "time": "19:00-20:00", "label": "第 4 周·出结果", "shoot": ["首图：毕业照——学士服或拿毕业证或校门口。有仪式感。", "图 2-3：收拾行李——行李箱打开东西铺满地。", "图 4-5：这个月的回忆——签约紧张、第一次上秤、跑步操场。", "图 6-7：对重庆/学校的告别。", "图 8-9：对上海的预告——上海网图或公司logo。"], "script": "标题：毕业了，一个被说壮的男生要去上海了\n\n正文：\n写毕业论文的时候在算体重。答辩前一天在跑步机上。拍毕业照那天没吃早饭——怕脸肿。\n\n这就是我的毕业季。\n\n这个月，从 68 到 65.5，从你壮了到差不多了，从不知道自己在干嘛到确定这就是我要走的路。\n\n谢谢这一个月的自己。谢谢每一个看过我笔记留过言的人。\n\n重庆，再见。\n上海——我来了。\n\n包装期见。\n\n#毕业季 #新人模特 #身体改造 #上海 #模特入行", "tags": ["#毕业季", "#新人模特", "#身体改造", "#上海", "#模特入行"]}, "d27": {"platform": "xhs", "badge": "📕 小红书 · 系列收尾", "title": "这个系列会继续。在上海，标准只会更严", "format": "图文", "time": "19:00-20:00", "label": "第 4 周·出结果", "shoot": ["首图：重庆最后一组照片——最好的一张。附文字：重庆→上海。", "图 2-4：一个月来的观众反馈——高赞留言截图。", "图 5-7：下一步计划简述——到上海后包装期会发生什么。", "图 8-9：结尾——一句话总结这一个月。"], "script": "标题：这个系列会继续。在上海，标准只会更严\n\n正文：\n一个月前我发了第一条笔记。183/68，被公司说壮。\n\n今天发了这条——毕业了，要去上海了。\n\n这一个月的数据都在前面那条笔记里。这里想说点数据以外的事——\n\n你们给我的评论和私信，比我以为的更有力量。有人说「我也在被自己的标准折磨」，有人说「看你坚持我也想试试」。\n\n接下来去上海。公司包装期。定妆、训练、试镜——标准只会更严。\n\n但我准备好了。\n\n这个系列不会断。在上海继续。\n\n关注我，下一章见。\n\n#新人模特 #身体改造 #毕业季 #上海 #系列继续", "tags": ["#新人模特", "#身体改造", "#毕业季", "#上海", "#系列继续"]}, "d28": {"platform": "dy", "badge": "📱 抖音 · 预告", "title": "下一站上海。包装期会发生什么，我也不知道", "format": "口播+旅途画面，50-60 秒", "time": "18:00-19:00", "label": "第 4 周·出结果", "shoot": ["场景：火车站/机场或学校门口拖行李。旅途自然状态。", "开头（0-8 秒）：拖行李箱背影往前走。回头看一眼。走了。", "中间（8-35 秒）：边走边说。一个月前不知道能不能坚持。现在知道了。", "然后（35-45 秒）：停下来正看镜头。到了上海公司会给我做包装。具体会发生什么我也不知道。但会继续记录。", "结尾（45-55 秒）：这个系列下一阶段——包装期。关注我别错过。转身继续走。画面渐黑。"], "script": "（拖着行李箱的背影，往前走。停一下，回头）\n\n走了。\n\n（边走边说，手持镜头）\n\n一个月前，坐在宿舍里，我不知道自己能不能坚持。每天上秤、算卡路里、在操场一个人跑步——说实话好几次想放弃。\n\n但今天我坐在去上海的高铁上。我做到了。不只是体重下来了——是我确定了，这条路我想走。\n\n（停下来，看镜头）\n\n到了上海，公司会给我做包装——定妆、形体训练、拍片。具体会发生什么，我现在也不知道。\n\n但我会继续记录。每一天，每一个变化。\n\n（转身继续走）\n\n这个系列下一阶段——包装期。关注我，别错过。", "tags": ["#模特", "#上海", "#包装期", "#新人模特", "#毕业季"]}};
+
+const STORAGE_KEY = "model_plan_data";
+
+function loadStore(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}; }catch(e){ return {}; } }
+function saveStore(s){ localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+function getDone(did){ return (loadStore()["done_"+did])||false; }
+function setDone(did,v){ var s=loadStore(); s["done_"+did]=v; saveStore(s); }
+function getData(did){ return loadStore()["data_"+did]||null; }
+function setData(did,d){ var s=loadStore(); s["data_"+did]=d; saveStore(s); }
+
+function toggleDone(did){
+  setDone(did, !getDone(did));
+  updateCardState(did);
+  updateProgress();
+}
+
+function updateCardState(did){
+  var card=document.getElementById("card-"+did);
+  var check=document.getElementById("check-"+did);
+  var dot=document.getElementById("dot-"+did);
+  if(!card||!check)return;
+  var done=getDone(did);
+  if(done){ card.classList.add("done"); check.classList.add("checked"); }
+  else{ card.classList.remove("done"); check.classList.remove("checked"); }
+  if(dot){
+    var d=getData(did);
+    if(d&&d.views)dot.classList.add("show");
+    else dot.classList.remove("show");
+  }
+}
+
+function updateProgress(){
+  var done=0;
+  for(var i=1;i<=28;i++) if(getDone("d"+i)) done++;
+  var pct=Math.round(done/28*100);
+  document.getElementById("progressFill").style.width=pct+"%";
+  document.getElementById("progressText").textContent=done+"/28";
+}
+
+function initAllCards(){
+  for(var i=1;i<=28;i++) updateCardState("d"+i);
+  updateProgress();
+}
+
+var currentModalId=null;
+
+function openModal(did){
+  var d=DATA[did]; if(!d)return;
+  currentModalId=did;
+  document.getElementById("modalBadge").textContent=d.badge;
+  document.getElementById("modalBadge").className="modal-platform-badge "+d.platform;
+  document.getElementById("modalTitle").textContent=d.title;
+
+  var existing=getData(did);
+  var html='<div class="info-grid">';
+  html+='<div class="info-item"><div class="info-label">格式</div><div class="info-value">'+d.format+'</div></div>';
+  html+='<div class="info-item"><div class="info-label">发布时间</div><div class="info-value">'+d.time+'</div></div>';
+  html+='<div class="info-item"><div class="info-label">所属阶段</div><div class="info-value">'+d.label+'</div></div>';
+  html+='</div>';
+
+  html+='<div class="modal-section"><h3>📸 拍摄方案</h3><ul class="shoot-list">';
+  d.shoot.forEach(function(s){ html+='<li>'+s+'</li>'; });
+  html+='</ul></div>';
+
+  html+='<div class="modal-section"><h3>📝 '+(d.platform==="xhs"?"文案（可直接复制使用）":"口播脚本（可直接使用）")+'</h3>';
+  html+='<div class="script-block'+(d.platform==="xhs"?" xhs-script":"")+'">'+d.script.replace(/\n/g,"<br>")+'</div>';
+  html+='</div>';
+
+  if(d.tags&&d.tags.length>0){
+    html+='<div class="modal-section"><h3>🏷️ 发布标签</h3><div class="tags-row">';
+    d.tags.forEach(function(t){ html+='<span class="tag '+d.platform+'">'+t+'</span>'; });
+    html+='</div></div>';
+  }
+
+  html+='<div class="data-form"><h3>📊 数据录入</h3>';
+  html+='<div class="form-row">';
+  html+='<div class="form-group"><label>发布日期</label><input type="date" id="df-date" value="'+(existing?existing.date:"")+'"></div>';
+  html+='<div class="form-group"><label>'+(d.platform==="xhs"?"阅读量":"播放量")+'</label><input type="number" id="df-views" placeholder="0" value="'+(existing?existing.views:"")+'"></div>';
+  html+='<div class="form-group"><label>点赞</label><input type="number" id="df-likes" placeholder="0" value="'+(existing?existing.likes:"")+'"></div>';
+  html+='</div>';
+  html+='<div class="form-row">';
+  html+='<div class="form-group"><label>评论</label><input type="number" id="df-comments" placeholder="0" value="'+(existing?existing.comments:"")+'"></div>';
+  html+='<div class="form-group"><label>'+(d.platform==="xhs"?"收藏":"分享")+'</label><input type="number" id="df-saves" placeholder="0" value="'+(existing?existing.saves:"")+'"></div>';
+  html+='<div class="form-group"><label>当前粉丝数</label><input type="number" id="df-followers" placeholder="0" value="'+(existing?existing.followers:"")+'"></div>';
+  html+='</div>';
+  html+='<div class="btn-row">';
+  html+='<button class="btn btn-primary" onclick="saveData(\x27'+did+'\x27,\x27'+d.platform+'\x27)">💾 保存数据</button>';
+  html+='<button class="btn btn-danger btn-small" onclick="clearData(\x27'+did+'\x27)">清除本条</button>';
+  html+='<span class="saved-indicator" id="savedMsg">已保存 ✓</span>';
+  html+='</div></div>';
+
+  document.getElementById("modalBody").innerHTML=html;
+  document.getElementById("modalOverlay").classList.add("active");
+  document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+  document.getElementById("modalOverlay").classList.remove("active");
+  document.body.style.overflow="";
+  currentModalId=null;
+}
+
+function saveData(did,platform){
+  var d={
+    date: document.getElementById("df-date").value,
+    views: parseInt(document.getElementById("df-views").value)||0,
+    likes: parseInt(document.getElementById("df-likes").value)||0,
+    comments: parseInt(document.getElementById("df-comments").value)||0,
+    saves: parseInt(document.getElementById("df-saves").value)||0,
+    followers: parseInt(document.getElementById("df-followers").value)||0,
+    platform: platform, did: did
+  };
+  setData(did,d);
+  updateCardState(did);
+  var msg=document.getElementById("savedMsg");
+  if(msg){ msg.classList.add("show"); setTimeout(function(){ msg.classList.remove("show"); },2000); }
+  if(!getDone(did)){ setDone(did,true); updateCardState(did); updateProgress(); }
+}
+
+function clearData(did){
+  if(confirm("确定清除这条数据？")){ setData(did,null); updateCardState(did); openModal(did); }
+}
+
+function resetAllData(){
+  if(confirm("确定清除所有完成状态和数据记录？不可恢复。")){ localStorage.removeItem(STORAGE_KEY); initAllCards(); renderAnalytics(); }
+}
+
+function switchTab(tab){
+  document.querySelectorAll(".tab-btn").forEach(function(b){ b.classList.remove("active"); });
+  document.querySelectorAll(".tab-content").forEach(function(c){ c.classList.remove("active"); });
+  if(tab==="plan"){
+    document.querySelector(".tab-btn").classList.add("active");
+    document.getElementById("tab-plan").classList.add("active");
+  }else{
+    document.querySelectorAll(".tab-btn")[1].classList.add("active");
+    document.getElementById("tab-analytics").classList.add("active");
+    renderAnalytics();
+  }
+}
+
+function getAllDataEntries(){
+  var entries=[];
+  for(var i=1;i<=28;i++){
+    var did="d"+i;
+    var d=getData(did);
+    if(d&&d.views>0){
+      d.did=did; d.title=DATA[did]?DATA[did].title:did; entries.push(d);
+    }
+  }
+  entries.sort(function(a,b){ return (a.date||"").localeCompare(b.date||""); });
+  return entries;
+}
+
+function renderAnalytics(){
+  var entries=getAllDataEntries();
+  var has=entries.length>0;
+  var xhsV=0,dyV=0,xhsL=0,dyL=0,xhsN=0,dyN=0;
+  entries.forEach(function(e){
+    if(e.platform==="xhs"){ xhsV+=e.views; xhsL+=e.likes; xhsN++; }
+    else{ dyV+=e.views; dyL+=e.likes; dyN++; }
+  });
+  var xhsE=xhsV>0?(xhsL/xhsV*100).toFixed(2):"0";
+  var dyE=dyV>0?(dyL/dyV*100).toFixed(2):"0";
+  document.getElementById("statCards").innerHTML=
+    '<div class="stat-card xhs-card"><div class="stat-label">📕 小红书总阅读</div><div class="stat-value">'+xhsV.toLocaleString()+'</div><div class="stat-sub">'+xhsN+'条 · 互动率 '+xhsE+'%</div></div>'+
+    '<div class="stat-card dy-card"><div class="stat-label">📱 抖音总播放</div><div class="stat-value">'+dyV.toLocaleString()+'</div><div class="stat-sub">'+dyN+'条 · 互动率 '+dyE+'%</div></div>'+
+    '<div class="stat-card total-card"><div class="stat-label">📊 总曝光量</div><div class="stat-value">'+(xhsV+dyV).toLocaleString()+'</div><div class="stat-sub">双平台合计</div></div>'+
+    '<div class="stat-card"><div class="stat-label">✅ 完成率</div><div class="stat-value" style="color:#4caf50">'+entries.length+'/28</div><div class="stat-sub">'+(entries.length/28*100).toFixed(0)+'% 已录入</div></div>';
+
+  var chartC=document.getElementById("viewsChart");
+  var chartN=document.getElementById("chartNoData");
+  if(!has){ chartC.style.display="none"; chartN.style.display="block"; }
+  else{ chartC.style.display="block"; chartN.style.display="none"; drawViewsChart(entries); }
+
+  var engL=document.getElementById("engList");
+  var engN=document.getElementById("engNoData");
+  if(!has){ engL.innerHTML=""; engN.style.display="block"; }
+  else{
+    engN.style.display="none";
+    var maxV=Math.max.apply(null,entries.map(function(e){ return e.views; }));
+    var eh="";
+    entries.forEach(function(e){
+      var rate=e.views>0?((e.likes+e.comments+(e.saves||0))/e.views*100).toFixed(1):"0";
+      var pct=maxV>0?(e.views/maxV*100):0;
+      var bc=e.platform==="xhs"?"xhs-bar":"dy-bar";
+      var lb=(e.date||"??")+" "+(e.platform==="xhs"?"📕":"📱");
+      eh+='<div class="eng-item"><div class="eng-label">'+lb+'</div><div class="eng-bar-wrap"><div class="eng-bar '+bc+'" style="width:'+pct+'%">'+(pct>20?e.views.toLocaleString():"")+'</div></div><div class="eng-value">'+e.views.toLocaleString()+' · '+rate+'%</div></div>';
+    });
+    engL.innerHTML=eh;
+  }
+
+  var tb=document.getElementById("dataTableBody");
+  var tn=document.getElementById("tableNoData");
+  if(!has){ tb.innerHTML=""; tn.style.display="block"; }
+  else{
+    tn.style.display="none";
+    var rows="";
+    entries.forEach(function(e){
+      var rate=e.views>0?((e.likes+e.comments+(e.saves||0))/e.views*100).toFixed(1):"0";
+      rows+='<tr><td>'+(e.date||"-")+'</td><td>'+(e.platform==="xhs"?"📕 小红书":"📱 抖音")+'</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+e.title+'</td><td>'+e.views.toLocaleString()+'</td><td>'+e.likes.toLocaleString()+'</td><td>'+e.comments.toLocaleString()+'</td><td><strong>'+rate+'%</strong></td></tr>';
+    });
+    tb.innerHTML=rows;
+  }
+}
+
+function drawViewsChart(entries){
+  var canvas=document.getElementById("viewsChart");
+  var ctx=canvas.getContext("2d");
+  var dpr=window.devicePixelRatio||1;
+  var rect=canvas.parentElement.getBoundingClientRect();
+  var W=rect.width-40, H=260;
+  canvas.width=W*dpr; canvas.height=300*dpr;
+  canvas.style.width=W+"px"; canvas.style.height="300px";
+  ctx.scale(dpr,dpr);
+  var pad={l:60, r:20, t:20, b:50};
+  var cw=W-pad.l-pad.r, ch=H-pad.t-pad.b;
+
+  ctx.clearRect(0,0,W,300);
+  ctx.fillStyle="#fafafa"; ctx.fillRect(pad.l,pad.t,cw,ch);
+
+  var maxV=Math.max.apply(null,entries.map(function(e){ return e.views; }))||1;
+  var xhsPts=[], dyPts=[];
+  entries.forEach(function(e,i){
+    var x=pad.l+(i/(entries.length-1||1))*cw;
+    var y=pad.t+ch-(e.views/maxV)*ch;
+    (e.platform==="xhs"?xhsPts:dyPts).push({x:x,y:y,v:e.views,d:e.date});
+  });
+
+  ctx.strokeStyle="#e0e0e0"; ctx.lineWidth=1;
+  for(var i=0;i<=4;i++){ var gy=pad.t+ch*i/4; ctx.beginPath(); ctx.moveTo(pad.l,gy); ctx.lineTo(pad.l+cw,gy); ctx.stroke(); }
+
+  function drawLine(pts,color){
+    if(pts.length<2)return;
+    ctx.strokeStyle=color; ctx.lineWidth=2.5; ctx.beginPath();
+    pts.forEach(function(p,i){ if(i===0)ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); });
+    ctx.stroke();
+    pts.forEach(function(p){ ctx.fillStyle=color; ctx.beginPath(); ctx.arc(p.x,p.y,5,0,Math.PI*2); ctx.fill(); });
+  }
+  drawLine(dyPts,"#333"); drawLine(xhsPts,"#ff2442");
+
+  ctx.font="12px -apple-system,sans-serif";
+  ctx.fillStyle="#ff2442"; ctx.fillText("📕 小红书",pad.l,H+16);
+  ctx.fillStyle="#333"; ctx.fillText("📱 抖音",pad.l+100,H+16);
+
+  ctx.fillStyle="#999"; ctx.font="10px -apple-system,sans-serif"; ctx.textAlign="center";
+  var step=Math.max(1,Math.floor(entries.length/8));
+  entries.forEach(function(e,i){ if(i%step===0){ ctx.fillText((e.date||"").slice(5),pad.l+(i/(entries.length-1||1))*cw,pad.t+ch+18); } });
+}
+
+initAllCards();
+var resizeTimer;
+window.addEventListener("resize",function(){ clearTimeout(resizeTimer); resizeTimer=setTimeout(function(){ if(document.getElementById("tab-analytics").classList.contains("active"))renderAnalytics(); },300); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape")closeModal(); });
+</script>
+</body>
+</html>
